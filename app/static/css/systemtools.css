@@ -1,0 +1,27 @@
+.systools-group { margin-bottom: 14px; }
+.systools-group:last-child { margin-bottom: 0; }
+
+.systools-group-title {
+  font-size: 0.8em; color: var(--textSecondary);
+  font-weight: 600; margin-bottom: 8px;
+}
+
+.systools-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.systool-btn {
+  padding: 10px 18px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surfaceAlt);
+  color: var(--text); font-size: 0.88em; font-family: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: all 0.15s;
+}
+.systool-btn:hover {
+  border-color: var(--primary); color: var(--primary);
+  background: var(--surface);
+}
+.systool-btn:active { transform: scale(0.97); }
+
+.systool-uac {
+  font-size: 0.68em; padding: 1px 7px; border-radius: 999px;
+  background: rgba(240, 168, 64, 0.15); color: var(--warning); font-weight: 700;
+}

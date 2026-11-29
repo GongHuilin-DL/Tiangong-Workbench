@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 运行时用户数据（首次启动自动生成；迁移时整个项目目录拷走即可）
+data/*
+!data/.gitkeep
+
+# 日志
+logs/
+*.log
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini

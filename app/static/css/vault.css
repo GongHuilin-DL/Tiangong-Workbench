@@ -1,0 +1,57 @@
+.vault-badge {
+    padding: 4px 12px; border-radius: 999px;
+    font-size: 0.75em; font-weight: 600;
+  }
+  .vault-badge.ok { background: rgba(52, 201, 142, 0.15); color: var(--success); }
+  .vault-badge.locked { background: var(--surfaceAlt); color: var(--textSecondary); }
+  .vault-badge.warn { background: rgba(240, 168, 64, 0.15); color: var(--warning); }
+  
+  .vault-init-box {
+    max-width: 430px; margin: 0 auto;
+    padding: 8px 0 4px;
+  }
+  .vault-init-box label {
+    display: block; font-size: 0.8em; color: var(--textSecondary);
+    margin: 12px 0 4px;
+  }
+  .vault-init-box input {
+    width: 100%; padding: 9px 12px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text);
+    font-size: 0.9em; font-family: inherit;
+  }
+  .vault-init-box input:focus { outline: none; border-color: var(--primary); }
+  .vault-init-box .cmd-btn.primary {
+    width: 100%; margin-top: 18px; padding: 10px 0;
+  }
+  
+  .vault-or {
+    text-align: center; color: var(--textSecondary);
+    font-size: 0.78em; margin: 16px 0 4px;
+  }
+  
+  .vault-tip {
+    color: var(--textSecondary); font-size: 0.8em;
+    line-height: 1.7; margin-bottom: 4px;
+  }
+  .vault-tip code {
+    background: var(--surfaceAlt); padding: 1px 6px;
+    border-radius: 4px; font-size: 0.9em;
+    word-break: break-all;
+  }
+  
+  .vt-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 8px; border-radius: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .vt-item:hover { background: var(--surfaceAlt); }
+  
+  .vt-info { flex: 1; min-width: 0; }
+  .vt-name { font-weight: 600; font-size: 0.92em; }
+  .vt-content {
+    color: var(--textSecondary); font-size: 0.75em; margin-top: 2px;
+    font-family: Consolas, monospace;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    cursor: pointer;
+  }

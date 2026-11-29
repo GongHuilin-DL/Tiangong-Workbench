@@ -1,0 +1,29 @@
+.item-list { max-height: 380px; overflow-y: auto; }
+
+.item-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 8px; border-radius: 10px;
+  border-bottom: 1px dashed var(--border);
+  cursor: pointer;
+}
+.item-row:hover { background: var(--surfaceAlt); }
+.item-row.selected { background: var(--surfaceAlt); }
+
+.item-check { padding-top: 3px; }
+.item-check input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--primary); }
+
+.item-info { flex: 1; min-width: 0; }
+.item-name { font-weight: 600; font-size: 0.92em; }
+.item-desc { color: var(--textSecondary); font-size: 0.75em; margin-top: 1px; }
+.item-content {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.75em; color: var(--textSecondary);
+  background: var(--surfaceAlt); border-radius: 6px;
+  padding: 4px 8px; margin-top: 5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.item-row:hover .item-content, .item-row.selected .item-content { background: var(--bg); }
+
+.item-actions { display: flex; gap: 6px; flex: none; }
+
+.item-empty { text-align: center; color: var(--textSecondary); padding: 28px 0; font-size: 0.88em; }

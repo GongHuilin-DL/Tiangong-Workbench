@@ -1,0 +1,57 @@
+# ============================================================
+# 天工台 Tiangong Workbench - 出厂默认配置
+# - 修改本文件后重启生效
+# - 运行时用户配置（主题变量等）保存在 data/config.json，由界面修改
+# - 所有路径均相对项目根目录：整个文件夹拷到其它电脑即可直接运行
+# ============================================================
+
+server:
+  host: 127.0.0.1        # 仅本机访问；手机局域网访问改为 0.0.0.0（需先创建管理员并登录）
+  port: 8760
+
+app:
+  name: "天工台"
+  name_en: "Tiangong Workbench"
+  version: "0.2.0"
+  open_browser_on_start: true   # 启动后自动打开默认浏览器
+
+paths:
+  data_dir: "data"             # 用户数据根目录（配置/便签/笔记/加密库等，全部本地）
+  static_dir: "app/static"
+
+security:
+  requireLocalLogin: false    # 本机访问是否也强制登录（默认免登录，体验优先）
+  allowDangerousOnLan: false  # 局域网模式下是否允许执行类接口（命令执行/系统工具/打开路径/打开网址），默认禁用
+  # 局域网访问方法：把上方 server.host 改为 0.0.0.0，手机访问 http://<电脑IP>:8760，需先创建管理员并登录
+
+vault:
+  autoLockMinutes: 15   # 加密保险箱无操作自动锁定（分钟，0 = 不自动锁定）
+
+commands:
+  terminal: "auto"   # 命令执行时终端打开方式：auto=有 Windows Terminal 用选项卡否则新窗口 | tab=强制选项卡 | window=强制新窗口
+
+weather:
+  provider: "open-meteo"       # 免费且无需 API Key
+  default_city: "beijing"     # 首次打开显示的城市（城市 id 见 config/cities.json），界面选择后会记住
+  timeout_seconds: 8           # 超时保护：无网络/服务器超时不卡死、不崩溃
+  retries: 2
+  cache_minutes: 30
+  forecast_days: 15
+
+calendar:
+  lunar: "offline"              # 农历：离线为主，后续支持在线更新
+  holiday: "offline"           # 节假日：离线为主
+
+conda:
+  auto_detect: true
+  # Windows 常见安装位置探测模板（支持 %USERPROFILE% 等环境变量）
+  detect_roots:
+    - "%USERPROFILE%/miniconda3"
+    - "%USERPROFILE%/anaconda3"
+    - "C:/ProgramData/miniconda3"
+    - "C:/ProgramData/anaconda3"
+    - "D:/miniconda3"
+    - "D:/anaconda3"
+  # 手填覆盖（优先于自动探测），当前已填入你本机 gongh 用户的 conda 路径
+  manual_cmd: '%windir%\System32\cmd.exe "/K" C:\Users\gongh\miniconda3\Scripts\activate.bat C:\Users\gongh\miniconda3'
+  manual_powershell: '%windir%\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy ByPass -NoExit -Command "& ''C:\Users\gongh\miniconda3\shell\condabin\conda-hook.ps1'' ; conda activate ''C:\Users\gongh\miniconda3''"'

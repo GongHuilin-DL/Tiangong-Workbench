@@ -1,0 +1,21 @@
+.clock-card {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; text-align: center;
+  }
+  
+  .clock-svg-wrap { width: var(--clock-size, 220px); max-width: 100%; }
+  .clock-svg-wrap svg { width: 100%; height: auto; display: block; }
+  
+  .clock-face { fill: var(--surfaceAlt); stroke: var(--border); stroke-width: 1.5; }
+  .clock-inner { fill: var(--surface); }
+  .tick-major { stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; }
+  .tick-minor { stroke: var(--border); stroke-width: 1; stroke-linecap: round; }
+  
+  .hand { stroke-linecap: round; }
+  .hand.hour { stroke: var(--text); stroke-width: 5; }
+  .hand.min { stroke: var(--text); stroke-width: 3; }
+  .hand.sec { stroke: var(--danger); stroke-width: 1.6; }
+  .clock-center { fill: var(--danger); }
+  
+  .clock-digital { font-size: 1.35em; font-weight: 700; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+  .clock-date { color: var(--textSecondary); font-size: 0.85em; }

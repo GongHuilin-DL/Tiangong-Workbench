@@ -1,0 +1,45 @@
+.ct-opts {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    align-items: center; margin-bottom: 12px;
+  }
+  .ct-opts select {
+    padding: 7px 10px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text);
+    font-size: 0.85em; font-family: inherit;
+  }
+  .ct-opts select:focus { outline: none; border-color: var(--primary); }
+  
+  .ct-diff-inputs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  @media (max-width: 640px) { .ct-diff-inputs { grid-template-columns: 1fr; } }
+  
+  .ct-stats { display: inline-flex; gap: 6px; align-items: center; }
+  .ct-badge {
+    font-size: 0.75em; font-weight: 700;
+    padding: 2px 10px; border-radius: 999px;
+  }
+  .ct-badge.add { background: rgba(52, 201, 142, 0.15); color: var(--success); }
+  .ct-badge.del { background: rgba(242, 96, 106, 0.15); color: var(--danger); }
+  .ct-badge.eq { background: var(--surfaceAlt); color: var(--textSecondary); }
+  
+  .ct-result {
+    margin-top: 12px; max-height: 420px; overflow: auto;
+    border: 1px solid var(--border); border-radius: 8px;
+  }
+  
+  .ct-table {
+    width: 100%; border-collapse: collapse;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.8em;
+  }
+  .ct-table td { padding: 1px 8px; vertical-align: top; }
+  .ct-table .no {
+    width: 42px; text-align: right;
+    color: var(--textSecondary); background: var(--surfaceAlt);
+    user-select: none;
+  }
+  .ct-table .txt { white-space: pre-wrap; word-break: break-all; width: 45%; }
+  .ct-table tr.del td:nth-child(2) { background: rgba(242, 96, 106, 0.15); }
+  .ct-table tr.add td:nth-child(4) { background: rgba(52, 201, 142, 0.15); }

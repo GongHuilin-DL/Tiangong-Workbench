@@ -1,0 +1,53 @@
+.calendar-card { }
+
+.cal-head { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.cal-title { flex: 1; text-align: center; line-height: 1.3; }
+.cal-title b { font-size: 1.05em; }
+.cal-title span { display: block; color: var(--textSecondary); font-size: 0.72em; }
+
+.cal-nav-btn {
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 1em; cursor: pointer; font-family: inherit;
+}
+.cal-nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+.cal-today-btn {
+  height: 30px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surfaceAlt);
+  color: var(--textSecondary); font-size: 0.8em; cursor: pointer; font-family: inherit;
+}
+.cal-today-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+.cal-week-row {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  text-align: center; font-size: 0.75em; color: var(--textSecondary);
+  padding: 4px 0 8px; border-bottom: 1px solid var(--border);
+}
+.cal-week-row .wk-end { color: var(--danger); }
+
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; padding-top: 6px; }
+
+.cal-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: 5px 0 4px; border-radius: 8px; min-height: 46px;
+}
+.cal-cell:not(.today):hover { background: var(--surfaceAlt); }
+.cal-cell.out { opacity: 0.35; }
+
+.cal-day { font-weight: 600; font-size: 0.92em; line-height: 1.25; }
+.cal-label {
+  font-size: 0.66em; color: var(--textSecondary); line-height: 1.4;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.cal-cell.weekend .cal-day { color: var(--danger); }
+.cal-cell.legal .cal-day, .cal-cell.legal .cal-label { color: var(--danger); font-weight: 700; }
+.cal-cell.festival:not(.legal) .cal-label { color: var(--danger); }
+.cal-cell.term .cal-label { color: var(--success); }
+
+.cal-cell.today { background: var(--primary); }
+.cal-cell.today .cal-day { color: var(--onPrimary); }
+.cal-cell.today .cal-label { color: var(--onPrimary); }
+
+.cal-error { grid-column: 1 / -1; text-align: center; color: var(--danger); padding: 20px 0; font-size: 0.85em; }

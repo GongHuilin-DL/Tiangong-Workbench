@@ -1,0 +1,42 @@
+{
+    "categories": [
+      {"id": "opt_g", "name": "远程与控制", "order": 7},
+      {"id": "opt_h", "name": "下载工具", "order": 8},
+      {"id": "opt_i", "name": "爬虫与数据", "order": 9},
+      {"id": "opt_j", "name": "安全工具", "order": 10},
+      {"id": "opt_k", "name": "开发工具", "order": 11}
+    ],
+    "sites": [
+      {"id": "s_g01", "categoryId": "opt_g", "name": "TeamViewer", "url": "https://www.teamviewer.com", "desc": "老牌远程控制", "order": 1},
+      {"id": "s_g02", "categoryId": "opt_g", "name": "AnyDesk", "url": "https://anydesk.com", "desc": "轻量远程桌面", "order": 2},
+      {"id": "s_g03", "categoryId": "opt_g", "name": "Parsec", "url": "https://parsec.app", "desc": "低延迟远控，适合串流", "order": 3},
+      {"id": "s_g04", "categoryId": "opt_g", "name": "Vysor", "url": "https://www.vysor.io", "desc": "电脑控制安卓", "order": 4},
+      {"id": "s_h01", "categoryId": "opt_h", "name": "IDM", "url": "https://www.internetdownloadmanager.com", "desc": "多线程下载经典", "order": 1},
+      {"id": "s_h02", "categoryId": "opt_h", "name": "Neat Download Manager", "url": "https://www.neatdownloadmanager.com", "desc": "免费轻量下载器", "order": 2},
+      {"id": "s_h03", "categoryId": "opt_h", "name": "aria2", "url": "https://aria2.github.io", "desc": "命令行下载引擎", "order": 3},
+      {"id": "s_h04", "categoryId": "opt_h", "name": "迅雷", "url": "https://www.xunlei.com", "desc": "国内下载工具", "order": 4},
+      {"id": "s_i01", "categoryId": "opt_i", "name": "Scrapy", "url": "https://scrapy.org", "desc": "Python 爬虫框架", "order": 1},
+      {"id": "s_i02", "categoryId": "opt_i", "name": "Playwright", "url": "https://playwright.dev", "desc": "浏览器自动化（微软）", "order": 2},
+      {"id": "s_i03", "categoryId": "opt_i", "name": "Selenium", "url": "https://www.selenium.dev", "desc": "浏览器自动化经典", "order": 3},
+      {"id": "s_i04", "categoryId": "opt_i", "name": "Beautiful Soup", "url": "https://www.crummy.com/software/BeautifulSoup", "desc": "HTML 解析库", "order": 4},
+      {"id": "s_i05", "categoryId": "opt_i", "name": "Requests", "url": "https://requests.readthedocs.io", "desc": "HTTP 请求库", "order": 5},
+      {"id": "s_i06", "categoryId": "opt_i", "name": "Postman", "url": "https://www.postman.com", "desc": "API 调试平台", "order": 6},
+      {"id": "s_i07", "categoryId": "opt_i", "name": "Apifox", "url": "https://apifox.com", "desc": "国产 API 一体化平台", "order": 7},
+      {"id": "s_j01", "categoryId": "opt_j", "name": "VeraCrypt", "url": "https://www.veracrypt.fr", "desc": "开源磁盘加密", "order": 1},
+      {"id": "s_j02", "categoryId": "opt_j", "name": "Wireshark", "url": "https://www.wireshark.org", "desc": "抓包分析", "order": 2},
+      {"id": "s_j03", "categoryId": "opt_j", "name": "Nmap", "url": "https://nmap.org", "desc": "网络扫描", "order": 3},
+      {"id": "s_j04", "categoryId": "opt_j", "name": "火绒安全", "url": "https://www.huorong.cn", "desc": "国产轻量杀毒", "order": 4},
+      {"id": "s_j05", "categoryId": "opt_j", "name": "Malwarebytes", "url": "https://www.malwarebytes.com", "desc": "恶意软件清理", "order": 5},
+      {"id": "s_j06", "categoryId": "opt_j", "name": "KeePassXC", "url": "https://keepassxc.org", "desc": "跨平台密码管理", "order": 6},
+      {"id": "s_k01", "categoryId": "opt_k", "name": "VS Code", "url": "https://code.visualstudio.com", "desc": "微软代码编辑器", "order": 1},
+      {"id": "s_k02", "categoryId": "opt_k", "name": "JetBrains", "url": "https://www.jetbrains.com", "desc": "IDE 全家桶", "order": 2},
+      {"id": "s_k03", "categoryId": "opt_k", "name": "Git", "url": "https://git-scm.com", "desc": "版本控制", "order": 3},
+      {"id": "s_k04", "categoryId": "opt_k", "name": "Docker", "url": "https://www.docker.com", "desc": "容器化", "order": 4},
+      {"id": "s_k05", "categoryId": "opt_k", "name": "DBeaver", "url": "https://dbeaver.io", "desc": "开源数据库客户端", "order": 5},
+      {"id": "s_k06", "categoryId": "opt_k", "name": "Navicat", "url": "https://www.navicat.com", "desc": "数据库管理", "order": 6},
+      {"id": "s_k07", "categoryId": "opt_k", "name": "MobaXterm", "url": "https://mobaxterm.mobatek.net", "desc": "全能终端", "order": 7},
+      {"id": "s_k08", "categoryId": "opt_k", "name": "Xshell", "url": "https://www.xshell.com", "desc": "SSH 客户端", "order": 8},
+      {"id": "s_k09", "categoryId": "opt_k", "name": "Termius", "url": "https://termius.com", "desc": "跨平台 SSH", "order": 9},
+      {"id": "s_k10", "categoryId": "opt_k", "name": "Notepad++", "url": "https://notepad-plus-plus.org", "desc": "轻量文本编辑器", "order": 10}
+    ]
+  }

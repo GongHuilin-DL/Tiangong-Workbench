@@ -1,0 +1,21 @@
+.tr-langs {
+    display: flex; gap: 8px; align-items: center;
+    margin-bottom: 12px;
+  }
+  .tr-langs select {
+    flex: 1; padding: 8px 10px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text);
+    font-size: 0.88em; font-family: inherit;
+  }
+  .tr-langs select:focus { outline: none; border-color: var(--primary); }
+  
+  .tr-foot { display: flex; gap: 8px; margin: 12px 0; }
+  
+  .tr-result {
+    background: var(--surfaceAlt); border-radius: 8px;
+    padding: 12px 14px; font-size: 0.95em; line-height: 1.7;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  
+  .tr-nokey { color: var(--textSecondary); font-size: 0.85em; padding: 10px 0; }

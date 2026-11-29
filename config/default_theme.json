@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "theme": {
+    "id": "tian-gong-dark",
+    "mode": "dark",
+    "colors": {
+      "bg": "#151a23",
+      "surface": "#1d2430",
+      "surfaceAlt": "#232c3a",
+      "primary": "#4f8cff",
+      "onPrimary": "#ffffff",
+      "text": "#e8ecf2",
+      "textSecondary": "#9aa5b5",
+      "border": "#323d4f",
+      "accent": "#8b6cff",
+      "success": "#34c98e",
+      "warning": "#f0a840",
+      "danger": "#f2606a",
+      "info": "#48aef0"
+    },
+    "font": {
+      "baseSize": 16,
+      "family": "'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', system-ui, sans-serif"
+    },
+    "radius": "12px",
+    "shadow": "0 6px 24px rgba(0, 0, 0, 0.35)"
+  },
+  "weather": {
+    "descTextColor": "#e8ecf2",
+    "descContrast": "high"
+  },
+  "ui": {
+    "clockSize": 220,
+    "tabMode": true,
+    "cardShadow": true
+  }
+}

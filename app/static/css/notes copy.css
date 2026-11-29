@@ -1,0 +1,155 @@
+.notes-card { }
+
+.note-tabs { display: flex; gap: 6px; }
+
+.note-add-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.note-add-row input {
+  flex: 1; padding: 9px 12px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--text);
+  font-size: 0.9em; font-family: inherit;
+}
+.note-add-row input:focus { outline: none; border-color: var(--primary); }
+
+.note-board {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+@media (max-width: 640px) { .note-board { grid-template-columns: 1fr; } }
+
+.note-col {
+  background: var(--surfaceAlt); border-radius: 10px;
+  padding: 8px;
+}
+
+.note-col-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.85em; font-weight: 700; padding: 4px 6px 8px;
+}
+.note-col-head::before {
+  content: ''; width: 9px; height: 9px; border-radius: 50%;
+  margin-right: 6px; background: var(--dot);
+}
+.note-col-head.todo { --dot: var(--textSecondary); }
+.note-col-head.doing { --dot: var(--info); }
+.note-col-head.done { --dot: var(--success); }
+.note-col-head span:first-of-type { display: flex; align-items: center; }
+.note-count {
+  font-size: 0.8em; font-weight: 600; color: var(--textSecondary);
+  background: var(--surface); border-radius: 999px; padding: 1px 9px;
+}
+
+.note-list {
+  display: flex; flex-direction: column; gap: 6px;
+  min-height: 56px; max-height: 300px; overflow-y: auto;
+}
+
+.note-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px;
+}
+.note-item:hover { border-color: var(--primary); }
+
+.note-content { font-size: 0.88em; line-height: 1.5; word-break: break-all; }
+
+.note-edit-input {
+  width: 100%; padding: 5px 8px;
+  border: 1px solid var(--primary); border-radius: 6px;
+  background: var(--bg); color: var(--text);
+  font-size: 0.88em; font-family: inherit;
+}
+.note-edit-input:focus { outline: none; }
+
+.note-ops { display: flex; gap: 4px; margin-top: 7px; }
+
+.note-nav, .note-del {
+  border: 1px solid var(--border); background: var(--surfaceAlt);
+  border-radius: 6px; color: var(--textSecondary);
+  font-size: 0.72em; padding: 2px 8px; cursor: pointer; font-family: inherit;
+}
+.note-nav:hover { color: var(--primary); border-color: var(--primary); }
+.note-del:hover { color: var(--danger); border-color: var(--danger); }
+
+.note-empty {
+  text-align: center; color: var(--textSecondary);
+  font-size: 0.8em; padding: 14px 0;
+}
+
+.note-history-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.note-history-bar select, .note-history-bar input {
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--text);
+  font-size: 0.88em; font-family: inherit;
+}
+.note-history-bar select:focus, .note-history-bar input:focus { outline: none; border-color: var(--primary); }
+.note-history-bar input { flex: 1; min-width: 160px; }
+
+.note-history-list { max-height: 320px; overflow-y: auto; }
+
+.note-hist-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 6px; border-bottom: 1px dashed var(--border);
+}
+.note-hist-item .note-del { margin-left: auto; flex: none; }
+
+.note-badge {
+  font-size: 0.7em; font-weight: 700; padding: 2px 9px;
+  border-radius: 999px; white-space: nowrap; flex: none;
+}
+.note-badge.todo { background: var(--surfaceAlt); color: var(--textSecondary); }
+.note-badge.doing { background: rgba(72, 174, 240, 0.15); color: var(--info); }
+.note-badge.done { background: rgba(52, 201, 142, 0.15); color: var(--success); }
+
+.note-hist-date { color: var(--textSecondary); font-size: 0.78em; flex: none; }
+.note-hist-content { font-size: 0.88em; word-break: break-all; }
+
+/* --- 代码块复制功能样式 --- */
+.code-block-wrapper {
+  position: relative;
+  margin: 16px 0;
+  border-radius: 8px;
+  background-color: var(--surfaceAlt);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.code-block-wrapper pre {
+  margin: 0;
+  padding: 12px 16px;
+  overflow-x: auto;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 0.85em;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.copy-code-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 8px;
+  font-size: 0.75em;
+  color: var(--textSecondary);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  z-index: 10;
+}
+
+.code-block-wrapper:hover .copy-code-btn {
+  opacity: 1;
+}
+
+.copy-code-btn:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.copy-code-btn.copied {
+  color: var(--success);
+  border-color: var(--success);
+}

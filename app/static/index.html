@@ -24,6 +24,7 @@
 <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"> -->
 <link rel="stylesheet" href="css/atom-one-dark.min.css">
 <link rel="stylesheet" href="css/layout-fix.css">
+<link rel="stylesheet" href="css/katex.min.css">
 </head>
 <body>
 
@@ -74,7 +75,11 @@
       <div class="nav-group">系统</div>
       <a data-page="systools">系统工具</a>
     </nav>
-    <div class="sidebar-foot">v0.2.0 · 本地私有化</div>
+    <!-- <div class="sidebar-foot">v0.2.0 · 本地私有化</div> -->
+    <div class="sidebar-foot" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 18px;">
+      <span>v1.0.0 · 本地私有化</span>
+      <button id="sidebar-toggle-btn" class="cmd-btn" style="padding: 2px 8px; font-size: 0.8em; border: none; background: transparent;" title="隐藏侧边栏">◀ 收起</button>
+    </div>
   </aside>
 
   <div class="main-area">
@@ -93,7 +98,9 @@
       <a data-page="systools">系统</a>
     </div>
 
+    <!-- 修改顶栏，增加一个用于展开侧边栏的按钮（默认隐藏） -->
     <header class="topbar">
+      <button id="sidebar-show-btn" class="cmd-btn" style="display: none; padding: 4px 10px; margin-right: 10px;" title="显示侧边栏">☰</button>
       <h2 id="page-title">总览</h2>
       <div class="top-right">
         <span class="badge" id="health-badge">检测中…</span>
@@ -210,6 +217,12 @@
         <section class="card items-card" id="snippets-card">
           <div class="cmd-head">
             <h3>文本片段</h3>
+            <!-- 新增的排序下拉框 -->
+            <select id="snip-sort" class="cmd-btn" style="padding: 6px 10px; border-radius: 8px; font-size: 0.85em; margin-right: 4px;">
+              <option value="name_asc">名称 (A-Z)</option>
+              <option value="name_desc">名称 (Z-A)</option>
+              <option value="default">默认顺序</option>
+            </select>
             <button class="cmd-btn primary" id="snip-add">+ 添加片段</button>
             <button class="cmd-btn" id="snip-del-sel" disabled>删除选中</button>
             <button class="cmd-btn" id="snip-del-all" disabled>全部删除</button>
@@ -238,6 +251,12 @@
         <section class="card items-card" id="paths-card">
           <div class="cmd-head">
             <h3>路径管理</h3>
+             <!-- 新增的排序下拉框 -->
+            <select id="path-sort" class="cmd-btn" style="padding: 6px 10px; border-radius: 8px; font-size: 0.85em; margin-right: 4px;">
+              <option value="name_asc">名称 (A-Z)</option>
+              <option value="name_desc">名称 (Z-A)</option>
+              <option value="default">默认顺序</option>
+            </select>
             <button class="cmd-btn primary" id="path-add">+ 添加路径</button>
             <button class="cmd-btn" id="path-del-sel" disabled>删除选中</button>
             <button class="cmd-btn" id="path-del-all" disabled>全部删除</button>
@@ -471,8 +490,17 @@
             <button class="cmd-btn" id="mn-del-sel" disabled>删除选中</button>
             <button class="cmd-btn" id="mn-del-all" disabled>全部删除</button>
           </div>
+          
           <div class="mn-body">
-            <div class="mn-list" id="mn-list"></div>
+            <!-- 1. 左侧分类栏 -->
+            <div class="mn-cats-col">
+              <div id="mn-cats"></div>
+              <button class="cmd-btn" id="mn-add-cat">+ 新建分类</button>
+              <!-- 仅挨在新建分类下方 笔记列表 -->
+              <div class="mn-list" id="mn-list"></div>
+            </div>
+            
+            <!-- 3. 右侧主编辑区 -->
             <div class="mn-main">
               <input id="mn-title" type="text" class="mn-title-input" placeholder="笔记标题…">
               <div class="mn-toolbar">
@@ -482,7 +510,6 @@
                   <button class="note-tab" data-view="preview">预览</button>
                 </div>
                 <span class="mn-status" id="mn-status"></span>
-                <!-- 新增导出 PDF 按钮 -->
                 <button class="cmd-btn primary" id="mn-export-pdf" style="margin-left: 10px;">导出 PDF</button>
               </div>
               <div class="mn-areas view-split" id="mn-areas">
@@ -491,6 +518,7 @@
               </div>
             </div>
           </div>
+          
         </section>
       </div>
 
@@ -674,5 +702,9 @@
 <script src="js/vendor/highlight.min.js"></script>
 <!-- 引入 html2pdf 库 -->
 <script src="js/vendor/html2pdf.bundle.min.js"></script>
+<script src="js/vendor/marked.min.js"></script>
+<script src="js/vendor/mermaid.min.js"></script>
+<script src="js/vendor/katex.min.js"></script>
+<script src="js/vendor/auto-render.min.js"></script>
 </body>
 </html>

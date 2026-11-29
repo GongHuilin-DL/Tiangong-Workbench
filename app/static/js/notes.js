@@ -10,6 +10,13 @@
   let historyDate = '';
   let searchMode = false;
 
+  // 【新增：记录三列独立的排序状态】
+  let sortStates = {
+    todo: 'default',
+    doing: 'default',
+    done: 'default'
+  };
+
   // 修改为真实的笔记模块 ID
   const EDITOR_INPUT_ID = 'mn-editor'; 
   const PREVIEW_CONTAINER_ID = 'mn-preview';
@@ -24,16 +31,58 @@
     }
   }
 
+  // 【新增：动态注入排序下拉框】
+  function initSortControls() {
+    STATUS.forEach(s => {
+      const head = document.querySelector(`.note-col-head.${s}`);
+      if (head && !head.querySelector('.note-sort-sel')) {
+        const sel = document.createElement('select');
+        sel.className = 'note-sort-sel';
+        // 样式尽量小巧，融入现有 UI
+        sel.style.cssText = 'margin-left: auto; margin-right: 8px; padding: 2px 4px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--textSecondary); font-size: 0.75em; outline: none; cursor: pointer;';
+        sel.innerHTML = `
+          <option value="default">默认</option>
+          <option value="content_asc">A-Z</option>
+          <option value="content_desc">Z-A</option>
+        `;
+        sel.value = sortStates[s];
+        
+        sel.onchange = (e) => {
+          sortStates[s] = e.target.value;
+          renderBoard(); // 切换后立刻重新渲染对应列
+        };
+
+        // 插入到数字统计的前面
+        const countEl = head.querySelector(`.note-count`);
+        if (countEl) {
+          head.insertBefore(sel, countEl);
+        } else {
+          head.appendChild(sel);
+        }
+      }
+    });
+  }
+
   function renderBoard() {
     const cols = { todo: [], doing: [], done: [] };
     notes.forEach((n) => { (cols[n.status] || cols.todo).push(n); });
+    
     STATUS.forEach((s) => {
+      // 【核心修改：根据当前列的排序状态进行数据排序】
+      if (sortStates[s] === 'content_asc') {
+        cols[s].sort((a, b) => (a.content || '').localeCompare(b.content || '', 'zh-CN'));
+      } else if (sortStates[s] === 'content_desc') {
+        cols[s].sort((a, b) => (b.content || '').localeCompare(a.content || '', 'zh-CN'));
+      }
+
       $(s + '-count').textContent = cols[s].length;
       const box = $(s + '-list');
       box.innerHTML = cols[s].length
         ? cols[s].map(noteRow).join('')
         : '<div class="note-empty">暂无事项</div>';
     });
+    
+    initSortControls(); // 确保控件存在
     bindBoard();
   }
 
@@ -250,7 +299,7 @@
   observer.observe(document.body, { childList: true, subtree: true });
 
   // ==========================================
-  // 新增：导出 PDF 功能 (终极排错版)
+  // 新增：导出 PDF 功能
   // ==========================================
   async function exportPDF() {
     const editor = $(EDITOR_INPUT_ID);
@@ -280,7 +329,6 @@
 
     // 1. 构建一个绝对隔离的容器
     const container = document.createElement('div');
-    // 使用 absolute 放在左上角，设定固定宽度，不依赖任何外部 flex/grid
     container.style.cssText = 'position:absolute;top:0;left:0;width:800px;background:#ffffff;color:#333333;padding:40px;box-sizing:border-box;z-index:2147483647;';
     container.innerHTML = `<div class="pdf-content">${renderedHtml}</div>`;
 
@@ -312,10 +360,9 @@
       filename:     '天工台笔记_' + new Date().getTime() + '.pdf',
       image:        { type: 'jpeg', quality: 0.95 },
       html2canvas:  { 
-        scale: 2, // 保持高清晰度
+        scale: 2,
         useCORS: true, 
         backgroundColor: '#ffffff',
-        // 强制给个宽高，防止计算出 0
         width: 800,
         height: container.offsetHeight
       },
@@ -327,7 +374,6 @@
       toast('PDF 导出成功');
     } catch (err) {
       console.error('PDF 导出失败:', err);
-      // 使用 alert 强制弹出错误，方便你确认是不是浏览器底层报错
       alert('PDF 导出失败！\n可能是内容过长超出了浏览器 Canvas 限制，或者浏览器内存不足。\n详细错误请按 F12 查看控制台。');
       toast('PDF 导出失败', true);
     } finally {

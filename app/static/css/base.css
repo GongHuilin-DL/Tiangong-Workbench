@@ -212,3 +212,8 @@
     text-align: center; color: var(--textSecondary);
     font-size: 0.78em; padding: 0 0 32px; line-height: 1.8;
   }
+
+  /* 侧边栏折叠状态 */
+  .app-layout.sidebar-collapsed .sidebar {
+    display: none;
+  }

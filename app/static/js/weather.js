@@ -111,6 +111,10 @@ async function loadWeather() {
   $('wc-msg').hidden = true;
   $('wc-current').innerHTML = '<div class="wc-loading">正在获取天气…</div>';
   $('wc-daily').innerHTML = '';
+  
+  // 加载时先隐藏并清空图表
+  const chartContainer = $('wc-chart-container');
+  if (chartContainer) chartContainer.style.display = 'none';
 
   try {
     const data = await (await fetch('/api/weather/forecast?' + q)).json();
@@ -148,7 +152,12 @@ function renderCurrent(d) {
 
 function renderDaily(d) {
   const rows = d.daily || [];
-  if (!rows.length) { $('wc-daily').innerHTML = ''; return; }
+  if (!rows.length) { 
+    $('wc-daily').innerHTML = ''; 
+    const chartContainer = $('wc-chart-container');
+    if (chartContainer) chartContainer.style.display = 'none';
+    return; 
+  }
   const mins = rows.map((r) => r.tempMin).filter((v) => v != null);
   const maxs = rows.map((r) => r.tempMax).filter((v) => v != null);
   const gMin = Math.min(...mins), gMax = Math.max(...maxs);
@@ -170,6 +179,149 @@ function renderDaily(d) {
       <div class="wc-rain">${r.rainProb != null ? r.rainProb + '%' : '--'}</div>
     </div>`;
   }).join('');
+
+  // 渲染下方折线图
+  renderTemperatureChart(rows, gMin, gMax);
+}
+
+/* ---------------- 华丽折线图渲染 ---------------- */
+
+function renderTemperatureChart(rows, gMin, gMax) {
+  let container = $('wc-chart-container');
+  
+  // 如果没有容器，则动态创建并插入到 wc-daily 后面
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'wc-chart-container';
+    container.style.cssText = 'margin-top: 24px; width: 100%; height: 180px; position: relative;';
+    $('wc-daily').parentNode.appendChild(container);
+  }
+  
+  if (!rows || rows.length === 0) {
+    container.style.display = 'none';
+    return;
+  }
+  container.style.display = 'block';
+
+  const width = container.clientWidth || 800;
+  const height = 180;
+  const paddingX = 40;
+  const paddingY = 40;
+  
+  const validMaxs = rows.map(r => r.tempMax).filter(v => v != null);
+  const validMins = rows.map(r => r.tempMin).filter(v => v != null);
+  if (!validMaxs.length || !validMins.length) {
+    container.style.display = 'none';
+    return;
+  }
+
+  const localGMax = Math.max(...validMaxs);
+  const localGMin = Math.min(...validMins);
+  const span = Math.max(1, localGMax - localGMin);
+  
+  // 计算每个点的坐标
+  const pointsMax = [];
+  const pointsMin = [];
+  const stepX = rows.length > 1 ? (width - paddingX * 2) / (rows.length - 1) : 0;
+
+  rows.forEach((r, i) => {
+    const x = paddingX + i * stepX;
+    // Y轴反转，0在顶部
+    const yMax = height - paddingY - ((r.tempMax - localGMin) / span) * (height - paddingY * 2);
+    const yMin = height - paddingY - ((r.tempMin - localGMin) / span) * (height - paddingY * 2);
+    pointsMax.push({ x, y: yMax, val: r.tempMax, date: r.date });
+    pointsMin.push({ x, y: yMin, val: r.tempMin, date: r.date });
+  });
+
+  // 生成平滑曲线路径 (使用三次贝塞尔曲线)
+  function getCurvePath(points) {
+    if (points.length === 0) return '';
+    if (points.length === 1) return `M ${points[0].x} ${points[0].y}`;
+    let d = `M ${points[0].x} ${points[0].y}`;
+    for (let i = 0; i < points.length - 1; i++) {
+      const p0 = points[i];
+      const p1 = points[i + 1];
+      const midX = (p0.x + p1.x) / 2;
+      d += ` C ${midX} ${p0.y}, ${midX} ${p1.y}, ${p1.x} ${p1.y}`;
+    }
+    return d;
+  }
+
+  // 生成面积填充路径（闭合到下方）
+  function getAreaPath(points) {
+    if (points.length === 0) return '';
+    const curve = getCurvePath(points);
+    return `${curve} L ${points[points.length - 1].x} ${height - paddingY} L ${points[0].x} ${height - paddingY} Z`;
+  }
+
+  const pathMax = getCurvePath(pointsMax);
+  const pathMin = getCurvePath(pointsMin);
+  const areaMax = getAreaPath(pointsMax);
+  const areaMin = getAreaPath(pointsMin);
+
+  // 颜色配置
+  const colorMax = '#e05d5d'; // 最高温红色
+  const colorMin = '#6db8f2'; // 最低温蓝色
+
+  // 构建 SVG
+  let svg = `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" style="overflow: visible;">
+    <defs>
+      <linearGradient id="gradMax" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${colorMax}" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="${colorMax}" stop-opacity="0.0"/>
+      </linearGradient>
+      <linearGradient id="gradMin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${colorMin}" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="${colorMin}" stop-opacity="0.0"/>
+      </linearGradient>
+    </defs>
+  `;
+
+  // 绘制背景横向辅助线
+  for (let i = 0; i <= 4; i++) {
+    const y = paddingY + ((height - paddingY * 2) / 4) * i;
+    svg += `<line x1="${paddingX}" y1="${y}" x2="${width - paddingX}" y2="${y}" stroke="var(--border)" stroke-dasharray="4 4" stroke-opacity="0.5" />`;
+  }
+
+  // 绘制面积
+  svg += `<path d="${areaMax}" fill="url(#gradMax)" />`;
+  svg += `<path d="${areaMin}" fill="url(#gradMin)" />`;
+
+  // 绘制平滑曲线
+  svg += `<path d="${pathMax}" fill="none" stroke="${colorMax}" stroke-width="2.5" stroke-linecap="round" />`;
+  svg += `<path d="${pathMin}" fill="none" stroke="${colorMin}" stroke-width="2.5" stroke-linecap="round" />`;
+
+  // 绘制数据点和温度文字
+  rows.forEach((r, i) => {
+    const pMax = pointsMax[i];
+    const pMin = pointsMin[i];
+    
+    // 最高温点
+    svg += `
+      <g class="chart-point">
+        <circle cx="${pMax.x}" cy="${pMax.y}" r="4" fill="var(--surface)" stroke="${colorMax}" stroke-width="2" />
+        <text x="${pMax.x}" y="${pMax.y - 10}" text-anchor="middle" fill="${colorMax}" font-size="11" font-weight="bold">${r.tempMax}°</text>
+        <title>${r.date}: 最高 ${r.tempMax}°C</title>
+      </g>
+    `;
+    
+    // 最低温点
+    svg += `
+      <g class="chart-point">
+        <circle cx="${pMin.x}" cy="${pMin.y}" r="4" fill="var(--surface)" stroke="${colorMin}" stroke-width="2" />
+        <text x="${pMin.x}" y="${pMin.y + 18}" text-anchor="middle" fill="${colorMin}" font-size="11" font-weight="bold">${r.tempMin}°</text>
+        <title>${r.date}: 最低 ${r.tempMin}°C</title>
+      </g>
+    `;
+
+    // X轴日期标签
+    const dateObj = new Date(r.date + 'T00:00:00');
+    const label = `${dateObj.getMonth() + 1}/${dateObj.getDate()}`;
+    svg += `<text x="${pMax.x}" y="${height - 10}" text-anchor="middle" fill="var(--textSecondary)" font-size="11">${label}</text>`;
+  });
+
+  svg += `</svg>`;
+  container.innerHTML = svg;
 }
 
 /* ---------------- 城市选择面板 ---------------- */
@@ -262,6 +414,14 @@ $('wc-days').querySelectorAll('button').forEach((btn) => {
     state.days = parseInt(btn.dataset.days, 10);
     loadWeather();
   };
+});
+
+/* ---------------- 窗口大小变化重新渲染图表 ---------------- */
+window.addEventListener('resize', () => {
+  const container = $('wc-chart-container');
+  if (container && container.style.display !== 'none' && window.lastWeatherRows) {
+    renderTemperatureChart(window.lastWeatherRows, window.lastGMin, window.lastGMax);
+  }
 });
 
 /* ---------------- 启动 ---------------- */

@@ -42,3 +42,28 @@
     try { saved = localStorage.getItem('tg_page') || 'dashboard'; } catch (e) {}
     switchPage(saved);
   })();
+
+  // ================= 侧边栏折叠控制 =================
+(function initSidebarToggle() {
+  const appLayout = document.getElementById('app-layout');
+  const toggleBtn = document.getElementById('sidebar-toggle-btn');
+  const showBtn = document.getElementById('sidebar-show-btn');
+  
+  if (!appLayout || !toggleBtn || !showBtn) return;
+
+  // 读取本地存储的状态
+  const isCollapsed = localStorage.getItem('sidebar_collapsed') === 'true';
+  if (isCollapsed) {
+    appLayout.classList.add('sidebar-collapsed');
+    showBtn.style.display = 'inline-block';
+  }
+
+  function toggleSidebar() {
+    const collapsed = appLayout.classList.toggle('sidebar-collapsed');
+    showBtn.style.display = collapsed ? 'inline-block' : 'none';
+    localStorage.setItem('sidebar_collapsed', collapsed);
+  }
+
+  toggleBtn.onclick = toggleSidebar;
+  showBtn.onclick = toggleSidebar;
+})();
